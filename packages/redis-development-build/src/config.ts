@@ -46,6 +46,19 @@ export const SKILLS: Record<string, SkillConfig> = {
       observe: 11,
     },
   },
+  'redisvl-sdk-workflows': {
+    name: 'redisvl-sdk-workflows',
+    title: 'RedisVL SDK Workflows',
+    description: 'RedisVL search and indexing workflows',
+    skillDir: join(SKILLS_DIR, 'redisvl-sdk-workflows'),
+    rulesDir: join(SKILLS_DIR, 'redisvl-sdk-workflows/rules'),
+    metadataFile: join(SKILLS_DIR, 'redisvl-sdk-workflows/metadata.json'),
+    outputFile: join(SKILLS_DIR, 'redisvl-sdk-workflows/AGENTS.md'),
+    sectionMap: {
+      workflow: 1,
+      hybrid: 2,
+    },
+  },
 }
 
 // Default skill

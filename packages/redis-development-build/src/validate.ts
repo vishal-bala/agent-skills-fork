@@ -7,7 +7,7 @@ import { readdir } from 'fs/promises'
 import { join } from 'path'
 import { Rule } from './types.js'
 import { parseRuleFile } from './parser.js'
-import { RULES_DIR } from './config.js'
+import { SKILLS } from './config.js'
 
 interface ValidationError {
   file: string
@@ -93,36 +93,42 @@ function validateRule(rule: Rule, file: string): ValidationError[] {
 async function validate() {
   try {
     console.log('Validating rule files...')
-    console.log(`Rules directory: ${RULES_DIR}`)
-
-    let files: string[]
-    try {
-      files = await readdir(RULES_DIR)
-    } catch {
-      console.log('No rules directory found. Nothing to validate.')
-      return
-    }
-
-    const ruleFiles = files.filter(f => f.endsWith('.md') && !f.startsWith('_'))
-
-    if (ruleFiles.length === 0) {
-      console.log('No rule files found. Nothing to validate.')
-      return
-    }
-
     const allErrors: ValidationError[] = []
+    let totalRuleFiles = 0
 
-    for (const file of ruleFiles) {
-      const filePath = join(RULES_DIR, file)
+    for (const skillConfig of Object.values(SKILLS)) {
+      console.log(`Skill: ${skillConfig.name}`)
+      console.log(`  Rules directory: ${skillConfig.rulesDir}`)
+
+      let files: string[]
       try {
-        const { rule } = await parseRuleFile(filePath)
-        const errors = validateRule(rule, file)
-        allErrors.push(...errors)
+        files = await readdir(skillConfig.rulesDir)
       } catch (error) {
-        allErrors.push({
-          file,
-          message: `Failed to parse: ${error instanceof Error ? error.message : String(error)}`
-        })
+        console.log('  No rules directory found. Skipping.')
+        continue
+      }
+
+      const ruleFiles = files.filter(f => f.endsWith('.md') && !f.startsWith('_'))
+
+      if (ruleFiles.length === 0) {
+        console.log('  No rule files found. Skipping.')
+        continue
+      }
+
+      totalRuleFiles += ruleFiles.length
+
+      for (const file of ruleFiles) {
+        const filePath = join(skillConfig.rulesDir, file)
+        try {
+          const { rule } = await parseRuleFile(filePath, skillConfig.sectionMap)
+          const errors = validateRule(rule, `${skillConfig.name}/${file}`)
+          allErrors.push(...errors)
+        } catch (error) {
+          allErrors.push({
+            file: `${skillConfig.name}/${file}`,
+            message: `Failed to parse: ${error instanceof Error ? error.message : String(error)}`
+          })
+        }
       }
     }
 
@@ -133,7 +139,7 @@ async function validate() {
       })
       process.exit(1)
     } else {
-      console.log(`✓ All ${ruleFiles.length} rule files are valid`)
+      console.log(`✓ All ${totalRuleFiles} rule files are valid`)
     }
   } catch (error) {
     console.error('Validation failed:', error)
