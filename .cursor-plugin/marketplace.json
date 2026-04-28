@@ -17,6 +17,14 @@
       "version": "1.0.0",
       "category": "database",
       "tags": ["redis", "database", "caching", "vector-search", "performance"]
+    },
+    {
+      "name": "redisvl-sdk-workflows",
+      "source": "redisvl-sdk-workflows",
+      "description": "Workflow-first guidance for RedisVL, the official vector search-focused Python library for Redis, covering schema design, indexing, ingestion, vectorizers, hybrid queries, and result verification",
+      "version": "1.0.0",
+      "category": "database",
+      "tags": ["redis", "redisvl", "vector-search", "hybrid-search", "python"]
     }
   ]
 }

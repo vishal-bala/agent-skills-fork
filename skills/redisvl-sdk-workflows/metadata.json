@@ -1,0 +1,15 @@
+{
+  "version": "1.0.0",
+  "organization": "Redis, Inc.",
+  "date": "April 2026",
+  "abstract": "Workflow-first RedisVL guidance for schema design, index lifecycle, ingestion, vectorizer alignment, hybrid queries, and end-to-end verification of Redis-backed search workloads. RedisVL is the official Python library for Redis vector search and AI retrieval workflows, built on top of redis-py and Redis search capabilities. Optimized for AI agents and LLMs.",
+  "references": [
+    "https://docs.redisvl.com/en/latest/user_guide/01_getting_started.html",
+    "https://docs.redisvl.com/en/latest/concepts/search-and-indexing.html",
+    "https://docs.redisvl.com/en/latest/user_guide/04_vectorizers.html",
+    "https://docs.redisvl.com/en/latest/user_guide/05_hash_vs_json.html",
+    "https://docs.redisvl.com/en/latest/api/query.html",
+    "https://github.com/redis-developer/redis-ai-resources/blob/main/python-recipes/vector-search/01_redisvl.ipynb",
+    "https://github.com/redis-developer/redis-ai-resources/blob/main/python-recipes/RAG/01_redisvl.ipynb"
+  ]
+}

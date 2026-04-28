@@ -9,6 +9,7 @@ Skills follow the [Agent Skills](https://agentskills.io/) format.
 | Skill | Description |
 |-------|-------------|
 | [redis-development](skills/redis-development/) | Redis development best practices — data structures, query engine, vector search, caching, and performance optimization. |
+| [redisvl-sdk-workflows](skills/redisvl-sdk-workflows/) | Workflow-first RedisVL SDK guidance for schema design, indexing, ingestion, vectorizers, hybrid queries, and result verification. |
 
 ## Installation
 
@@ -25,6 +26,7 @@ You can also install the skills as a Claude Code plugin:
 ```
 /plugin marketplace add redis/agent-skills
 /plugin install redis-development@redis
+/plugin install redisvl-sdk-workflows@redis
 ```
 
 ### Cursor Plugin

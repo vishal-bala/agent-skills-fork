@@ -1,0 +1,13 @@
+{
+  "name": "redisvl-sdk-workflows",
+  "version": "1.0.0",
+  "description": "Workflow-first RedisVL SDK guidance for schema design, indexing, ingestion, vectorizers, hybrid queries, and result verification",
+  "author": {
+    "name": "Redis",
+    "email": "support@redis.com"
+  },
+  "homepage": "https://redis.io",
+  "repository": "https://github.com/redis/agent-skills",
+  "license": "MIT",
+  "keywords": ["redis", "redisvl", "vector-search", "hybrid-search", "python", "workflows"]
+}
